@@ -1,6 +1,6 @@
-# OpenWrt SDK cross-compilation toolchain
-# Target: Banana Pi BPI-R3
-# OpenWrt 24.10.2 / MediaTek Filogic / ARM64 / musl
+# Файл настройки кросс-компиляции для OpenWrt SDK.
+# Целевая платформа: Banana Pi BPI-R3.
+# OpenWrt 24.10.2 / MediaTek Filogic / ARM64 / musl.
 
 set(OPENWRT_SDK
     "$ENV{HOME}/toolchains/openwrt/openwrt-sdk-24.10.2-mediatek-filogic_gcc-13.3.0_musl.Linux-x86_64"
@@ -31,8 +31,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# The OpenWrt compiler wrapper already contains toolchain settings.
-# Do not set CMAKE_SYSROOT here.
+# Обёртка компилятора OpenWrt уже содержит настройки toolchain.
+# Не задавать CMAKE_SYSROOT без отдельной проверки SDK.
 
 set(CMAKE_FIND_ROOT_PATH
     "${OPENWRT_TARGET_STAGING_DIR}/usr"
@@ -50,5 +50,5 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 message(STATUS "OpenWrt SDK: ${OPENWRT_SDK}")
-message(STATUS "OpenWrt toolchain: ${OPENWRT_TOOLCHAIN_DIR}")
-message(STATUS "OpenWrt target staging: ${OPENWRT_TARGET_STAGING_DIR}")
+message(STATUS "Каталог toolchain: ${OPENWRT_TOOLCHAIN_DIR}")
+message(STATUS "Каталог целевой среды: ${OPENWRT_TARGET_STAGING_DIR}")

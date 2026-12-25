@@ -5,12 +5,12 @@ USE_PROCD=1
 START=90
 STOP=10
 
-PROG=/usr/sbin/cor-bridge-gateway
+PROG=/usr/sbin/chzdr-bridge
 
 start_service()
 {
 	if [ ! -x "$PROG" ]; then
-		echo "COR-Bridge Gateway executable not found: $PROG"
+		echo "CHZDR-BRIDGE: исполняемый файл не найден: $PROG"
 		return 1
 	fi
 

@@ -6,6 +6,7 @@
 namespace
 {
 
+// Флаг завершения, безопасно устанавливаемый обработчиком сигнала.
 volatile std::sig_atomic_t g_running = 1;
 
 void signalHandler(int signal)
@@ -26,11 +27,13 @@ void installSignalHandlers()
 
 int main()
 {
+    constexpr char kVersion[] = "0.2.0";
+
     installSignalHandlers();
 
-    std::cout << "[COR-BRIDGE] Gateway starting" << std::endl;
-    std::cout << "[COR-BRIDGE] Version: 0.1.0" << std::endl;
-    std::cout << "[COR-BRIDGE] Waiting for termination signal" << std::endl;
+    std::cout << "[CHZDR-BRIDGE] Запуск сетевого шлюза" << std::endl;
+    std::cout << "[CHZDR-BRIDGE] Версия: " << kVersion << std::endl;
+    std::cout << "[CHZDR-BRIDGE] Ожидание сигнала завершения" << std::endl;
 
     auto lastDiagnostic = std::chrono::steady_clock::now();
 
@@ -42,13 +45,13 @@ int main()
 
         if (now - lastDiagnostic >= std::chrono::seconds(10))
         {
-            std::cout << "[COR-BRIDGE] Gateway is running" << std::endl;
+            std::cout << "[CHZDR-BRIDGE] Шлюз работает" << std::endl;
             lastDiagnostic = now;
         }
     }
 
-    std::cout << "[COR-BRIDGE] Shutdown requested" << std::endl;
-    std::cout << "[COR-BRIDGE] Gateway stopped" << std::endl;
+    std::cout << "[CHZDR-BRIDGE] Получен запрос на остановку" << std::endl;
+    std::cout << "[CHZDR-BRIDGE] Работа шлюза завершена" << std::endl;
 
     return 0;
 }
