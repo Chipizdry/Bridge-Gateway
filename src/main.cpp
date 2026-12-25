@@ -1,3 +1,5 @@
+#include "device_identity.hpp"
+
 #include <chrono>
 #include <csignal>
 #include <iostream>
@@ -27,12 +29,23 @@ void installSignalHandlers()
 
 int main()
 {
-    constexpr char kVersion[] = "0.2.0";
+    constexpr char kVersion[] = "0.2.1";
 
     installSignalHandlers();
 
     std::cout << "[CHZDR-BRIDGE] Запуск сетевого шлюза" << std::endl;
     std::cout << "[CHZDR-BRIDGE] Версия: " << kVersion << std::endl;
+
+    const auto identity = chzdr::readSocUuid();
+    if (!identity.success)
+    {
+        std::cerr << "[CHZDR-BRIDGE] Ошибка аппаратной идентификации: "
+                  << identity.error << std::endl;
+        return 1;
+    }
+
+    std::cout << "[CHZDR-BRIDGE] Аппаратный device_id: "
+              << identity.deviceId << std::endl;
     std::cout << "[CHZDR-BRIDGE] Ожидание сигнала завершения" << std::endl;
 
     auto lastDiagnostic = std::chrono::steady_clock::now();

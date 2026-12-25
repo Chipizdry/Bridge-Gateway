@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=chzdr-bridge
-PKG_VERSION:=0.2.0
+PKG_VERSION:=0.2.1
 PKG_RELEASE:=1
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)
@@ -28,6 +28,8 @@ define Build/Prepare
 		(echo "Не найден CMakeLists.txt в каталоге исходников"; false)
 	@test -f "$(BRIDGE_GATEWAY_SOURCE_DIR)/src/main.cpp" || \
 		(echo "Не найден src/main.cpp в каталоге исходников"; false)
+	@test -f "$(BRIDGE_GATEWAY_SOURCE_DIR)/src/device_identity.cpp" || \
+		(echo "Не найден модуль аппаратной идентификации"; false)
 	mkdir -p $(PKG_BUILD_DIR)
 	$(CP) $(BRIDGE_GATEWAY_SOURCE_DIR)/CMakeLists.txt $(PKG_BUILD_DIR)/
 	$(CP) $(BRIDGE_GATEWAY_SOURCE_DIR)/src $(PKG_BUILD_DIR)/
